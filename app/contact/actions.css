@@ -1,0 +1,141 @@
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 1.6vw, 30px);
+  font-size: clamp(16px, 1.55vw, 28px);
+}
+.actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.48em;
+  min-width: 7.65em;
+  padding: 0.58em 0.85em;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  border-radius: 3em;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.actions svg {
+  width: 1.32em;
+  height: 1.32em;
+  overflow: visible;
+  transition: transform 0.32s cubic-bezier(0.2, 1.7, 0.35, 1);
+}
+.actions .plane {
+  width: 1.55em;
+  height: 1.55em;
+}
+.sticker a {
+  background: #fffef6;
+  border: 2px solid #211911;
+  box-shadow: 0 0.19em #211911;
+}
+.sticker .mail {
+  background: #ffcf59;
+}
+.sticker a:is(:hover, :focus-visible) {
+  transform: translateY(-0.16em);
+  box-shadow: 0 0.35em #211911;
+}
+.sticker a:active {
+  transform: translateY(0.15em);
+  box-shadow: 0 0.04em #211911;
+}
+.glass a {
+  background: linear-gradient(#fffefa, #ffdfb1);
+  box-shadow:
+    inset 0 2px 2px white,
+    inset 0 -3px 4px #a4581450,
+    0 5px 12px #98511032;
+  color: #6c2606;
+}
+.glass .network {
+  background: linear-gradient(#fff, #cce7ff);
+  color: #104272;
+}
+.glass a:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 9px 18px #81470541,
+    inset 0 2px 3px white;
+}
+.ink a {
+  border-radius: 0;
+  padding-inline: 0.25em;
+  min-width: auto;
+  font-size: 1.22em;
+}
+.ink {
+  gap: 2em;
+}
+.ink a:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 100%;
+  height: 5px;
+  border-radius: 100%;
+  background: #ff5b22;
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+}
+.ink .network:after {
+  background: #1775d3;
+  transform: rotate(2deg);
+}
+.ink a:hover:after {
+  transform: rotate(0) scale(1.1, 1.4);
+}
+.mail:is(:hover, :focus-visible) .plane {
+  transform: translate(0.08em, -0.16em) rotate(9deg);
+}
+.network:is(:hover, :focus-visible) .badge {
+  transform: translateY(-0.12em) scale(1.12) rotate(-10deg);
+}
+.network:is(:hover, :focus-visible) circle {
+  animation: hop 0.64s ease-in-out;
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.mail.launch {
+  z-index: 6;
+}
+.launch .plane {
+  animation: flight 0.9s both;
+}
+@keyframes flight {
+  0% {
+    transform: translate(0) rotate(0);
+  }
+  15% {
+    transform: translate(-0.4em, 0.2em) rotate(12deg);
+  }
+  55% {
+    transform: translate(23vw, -26vh) rotate(-18deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translate(29vw, -43vh) scale(0.5);
+    opacity: 0;
+  }
+  69% {
+    transform: translate(-1em, 1em) scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 360px) {
+  .actions {
+    font-size: 14px;
+  }
+}
