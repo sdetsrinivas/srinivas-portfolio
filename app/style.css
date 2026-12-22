@@ -673,3 +673,28 @@ body:has(.hire.hunting) * {
     margin: 0 0 0.32em;
   }
 }
+#hire h2 {
+  margin-bottom: 0.34em;
+}
+.availability {
+  max-width: 56ch;
+  text-wrap: balance;
+  margin: 0 auto clamp(68px, 10svh, 124px);
+}
+.visit-total {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.visit-total:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+}

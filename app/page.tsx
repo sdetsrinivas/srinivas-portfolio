@@ -4,6 +4,8 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import Nav from "./Nav";
+import { VisitTotal } from "./Visits";
+import { profile } from "./seo";
 import Hire from "./Hire";
 const Spiral = dynamic(() => import("./Spiral"), { ssr: false });
 const history = [
@@ -35,7 +37,7 @@ const history = [
 const topics = [
   [
     "Coverage over counts.",
-    "Across healthcare, e-commerce and music, I start with what could go wrong for the person using the product. I introduced in-sprint automation and a review checklist to keep the team focused on those risks.",
+    "I’ve tested healthcare, e-commerce, music and enterprise applications. Before adding a test, I ask what risk we’d miss without it. I introduced in-sprint automation and a code review checklist so we could catch fragile assumptions early. I invest that time up front so each test stays reliable and earns its place in the suite.",
   ],
   [
     "Build it to grow.",
@@ -43,17 +45,21 @@ const topics = [
   ],
   [
     "A retry isn’t a fix.",
-    "I set clear ownership for CI failures and built custom Allure reports. When a test fails only in CI, I compare traces, timing and test data. I reduced flaky tests by 80% and brought smoke test flakiness close to zero.",
+    "When a test passes on retry, I still want to know why it failed the first time. I compare traces, timing and test data across CI runs. I also built custom Allure reports and made sure each failure had an owner. I cut the number of flaky tests in the regression suite by 80% and brought smoke test flakiness close to zero.",
   ],
   [
     "Who tests the chatbot?",
-    "I built a demo app to test an AI chatbot. In my development work I use GitHub Copilot, Claude Code and Codex alongside Playwright MCP, CLI and agents. I review generated tests with the same question I ask a teammate. What would make this test fail?",
+    "A chatbot can say the same thing a dozen ways. In the demo app I built, I tested whether the answer was accurate even when the wording changed. I used an LLM as a judge to automatically compare responses with reference answers, check whether the source material supported each claim and flag possible hallucinations.",
   ],
 ];
 export default function Home() {
   const [fixed, set] = useState(false);
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
+      />
       <section className="intro">
         <Nav />
         <div className="hero">
@@ -91,7 +97,7 @@ export default function Home() {
           {[
             ["<20 min", "CI feedback per PR"],
             ["30%", "less UI regression time"],
-            ["80%", "fewer flaky tests"],
+            ["80%", "fewer flaky regression tests"],
           ].map(([v, l]) => (
             <div key={v}>
               <b>{v}</b>
@@ -139,6 +145,12 @@ export default function Home() {
           <details key={title}>
             <summary>{title}</summary>
             <p>{copy}</p>
+            {title === "Who tests the chatbot?" && (
+              <p>
+                For AI-assisted development, I use GitHub Copilot, Claude Code
+                and Codex alongside Playwright MCP, CLI and agents.
+              </p>
+            )}
           </details>
         ))}
       </section>
@@ -170,7 +182,13 @@ export default function Home() {
         <h2>
           What are we shipping <em>next?</em>
         </h2>
+        <p className="availability">
+          I’m based in Fredericton, New Brunswick, Canada. I’m open to Senior
+          SDET and Quality Engineering Architect roles across Canada and the US,
+          with a preference for remote work.
+        </p>
         <Hire />
+        <VisitTotal />
       </footer>
     </main>
   );

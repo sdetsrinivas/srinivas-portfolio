@@ -7,3 +7,4 @@ test-results/
 public/*.zip
 playwright-report/
 next-env.d.ts
+.analytics/

@@ -7,7 +7,8 @@
     "test": "playwright test",
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "next start"
+    "start": "next start",
+    "visits": "node --env-file-if-exists=.env.local scripts/visits.mjs"
   },
   "keywords": [],
   "author": "",
