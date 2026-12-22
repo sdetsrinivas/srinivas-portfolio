@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "test": "playwright test",
     "dev": "next dev",
     "build": "next build --webpack",

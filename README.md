@@ -25,3 +25,16 @@ A first-party cookie marks visits for 30 minutes from the last recorded page loa
 Run `npm run visits` on the server to see source totals. For a single Node server, mount a persistent writable volume at VISIT_DIR (default .analytics under the working directory). On Vercel or multiple instances, configure UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for a dedicated Upstash Redis database. Keep these private. To view that report locally, set those same variables in .env.local and run npm run visits. If storage is unavailable the counter hides. Use separate preview and production databases.
 
 Share https://hiresrinivas.com/?utm_source=linkedin&utm_medium=social on LinkedIn. Other supported source tags include resume, email, github, google and bing. Without a tag, the referring hostname determines the source when available. Direct includes missing referrers. Google referrals alone cannot identify the search query.
+
+## Cloudflare Workers and D1
+
+Run `npm run build:cloudflare` with the existing Node 24 and Next.js dependencies. It exports the pages to `.cloudflare-build/out` using the original hero image. The build omits the Node API and preview ZIP. The Worker serves the same POST /api/visits contract using the DB binding.
+
+Run `node cloudflare/worker.test.mjs` for offline checks with SQLite. Cloudflare's [Wrangler 4](https://www.npmjs.com/package/wrangler) is required for the Workers runtime and D1 tooling. With Wrangler available, local checks from the repository root are:
+
+```sh
+wrangler d1 migrations apply srinivas-portfolio-visits --local --config cloudflare/wrangler.jsonc
+wrangler dev --local --config cloudflare/wrangler.jsonc
+```
+
+The DB binding in cloudflare/wrangler.jsonc targets srinivas-portfolio-visits. Apply the migration in cloudflare/migrations before serving live traffic. Each new database starts empty. Existing SQLite and Redis data remain separate. For the private D1 source report, use the D1 console query `SELECT source, count FROM visits ORDER BY count DESC`. The public API returns only the total.

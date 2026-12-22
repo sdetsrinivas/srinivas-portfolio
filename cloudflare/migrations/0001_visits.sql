@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS visits (
+  source TEXT PRIMARY KEY,
+  count INTEGER NOT NULL CHECK (count >= 0)
+);

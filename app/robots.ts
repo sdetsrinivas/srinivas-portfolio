@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { site } from "./seo";
 export default function robots() {
   return {

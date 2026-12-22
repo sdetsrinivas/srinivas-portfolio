@@ -8,3 +8,7 @@ public/*.zip
 playwright-report/
 next-env.d.ts
 .analytics/
+.cloudflare-build/
+.export-*/
+.wrangler/
+.dev.vars*
