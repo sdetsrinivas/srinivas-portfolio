@@ -2,13 +2,11 @@
 
 Quality Engineering Architect based in Fredericton, Canada.
 
+Visit [hiresrinivas.com](https://hiresrinivas.com?source=github) for my profile.
+
 Explore an interactive Playwright code review, scroll through my career timeline, or try the physics playground on the contact page.
 
 Built with Next.js, TypeScript and Matter.js. Tested with Playwright.
-
-## Run locally
-
-With Node.js 24, run \`npm ci\` followed by \`npm run dev\`. Open [localhost:3000](http://localhost:3000).
 
 ## Credits
 
