@@ -521,9 +521,14 @@ canvas {
   .job {
     padding: 30px 0;
   }
-  aside {
-    height: 60svh;
-    top: 15svh;
+  .journey aside {
+    position: relative;
+    align-self: stretch;
+    height: auto;
+  }
+  .journey canvas {
+    position: absolute;
+    inset: 0;
   }
   .copy h1 {
     font-size: 8.6vw;

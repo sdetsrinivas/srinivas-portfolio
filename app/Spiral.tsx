@@ -8,24 +8,42 @@ export default function Spiral() {
       ctx = el.getContext("2d")!,
       section = el.closest("section")!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = matchMedia("(max-width: 760px)");
     function draw() {
       const { top, height, bottom } = section.getBoundingClientRect();
       if (bottom < 0 || top > innerHeight) return;
-      const p = motion.matches
-        ? 0.45
-        : Math.min(
-            1,
-            Math.max(
-              0,
-              (innerHeight * 0.45 - top) / (height - innerHeight * 0.1),
-            ),
-          );
-      const angle = p * 4 * Math.PI - 1;
-      const scale = el.width / 600;
+      const mobile = phone.matches;
+      const bounds = el.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      // Fit extra turns into the timeline while keeping the ball circular.
+      const width = mobile ? Math.round(bounds.width * 2) : 1200;
+      const pixels = mobile ? Math.round(bounds.height * 2) : 1800;
+      if (el.width !== width || el.height !== pixels) {
+        el.width = width;
+        el.height = pixels;
+      }
+      const scale = width / 600;
+      const trackHeight = pixels / scale;
+      const lastRail = mobile ? 2 * Math.round(trackHeight / 730) : 6;
+      const pitch = mobile
+        ? (trackHeight - 175) / ((lastRail + 1) * Math.PI)
+        : 48;
+      const depth = mobile ? pitch * 1.45 : 69;
+      const origin = mobile ? 110 + (pitch * Math.PI) / 2 : 135;
+      const progress = mobile
+        ? (innerHeight * 0.5 - bounds.top) / bounds.height
+        : (innerHeight * 0.45 - top) / (height - innerHeight * 0.1);
+      const p = motion.matches ? 0.45 : Math.min(1, Math.max(0, progress));
+      const angle = mobile
+        ? (p * (lastRail + 1) - 0.5) * Math.PI
+        : p * 4 * Math.PI - 1;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.clearRect(0, 0, 600, 900);
+      ctx.clearRect(0, 0, 600, trackHeight);
       const point = (t: number) =>
-        [300 + 230 * Math.sin(t), 135 + 48 * t + 69 * Math.cos(t)] as const;
+        [
+          300 + 230 * Math.sin(t),
+          origin + pitch * t + depth * Math.cos(t),
+        ] as const;
       function rail(i: number) {
         const start = (i - 0.5) * Math.PI;
         const path = new Path2D();
@@ -82,15 +100,18 @@ export default function Spiral() {
         }
         ctx.restore();
       }
-      for (let i = -1; i < 7; i += 2) rail(i);
+      for (let i = mobile ? 1 : -1; i < lastRail; i += 2) rail(i);
       if (Math.cos(angle) < 0) ball();
-      for (let i = 0; i <= 6; i += 2) rail(i);
+      for (let i = 0; i <= lastRail; i += 2) rail(i);
       if (Math.cos(angle) >= 0) ball();
     }
+    const observer = new ResizeObserver(draw);
+    observer.observe(el);
     draw();
     window.addEventListener("scroll", draw);
     window.addEventListener("resize", draw);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", draw);
       window.removeEventListener("resize", draw);
     };

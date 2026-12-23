@@ -33,7 +33,7 @@ export default function Actions() {
   }
   return (
     <div className={"actions " + style}>
-      <a className="mail" href="mailto:example@example.com" onClick={send}>
+      <a className="mail" href="mailto:contact@hiresrinivas.com" onClick={send}>
         <svg
           aria-hidden
           viewBox="0 0 40 40"

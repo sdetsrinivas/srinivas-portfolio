@@ -8,6 +8,11 @@ for (const [width, height] of [
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForSelector("canvas");
+    if (width <= 760) {
+      const rail = await page.locator(".journey canvas").boundingBox();
+      const timeline = await page.locator(".journey > div").boundingBox();
+      expect(rail!.height).toBeCloseTo(timeline!.height, 0);
+    }
     await page.screenshot({ path: "/tmp/home" + width + ".png" });
     await expect(page.locator(".hire")).not.toBeInViewport();
     await page.getByText("Reveal my fix").click();
@@ -36,7 +41,7 @@ for (const [width, height] of [
     await page.getByText("Hire Srinivas").click();
     await expect(page.getByText("Email")).toHaveAttribute(
       "href",
-      "mailto:example@example.com",
+      "mailto:contact@hiresrinivas.com",
     );
     await expect(page.getByText("LinkedIn")).toHaveAttribute(
       "href",
